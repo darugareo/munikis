@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>food-log | 食事記録</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">food-log</div>
+  <nav class="tabs" role="tablist">
+    <button id="tab-day" class="tab active" type="button">日</button>
+    <button id="tab-week" class="tab" type="button">週</button>
+    <button id="tab-month" class="tab" type="button">月</button>
+    <button id="tab-weight" class="tab" type="button">体重</button>
+    <button id="tab-settings" class="tab" type="button">設定</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 日ビュー -->
+  <section id="view-day">
+    <div class="date-nav">
+      <button id="prev-day" class="nav-btn" type="button" aria-label="前日">‹</button>
+      <input type="date" id="date-picker">
+      <button id="next-day" class="nav-btn" type="button" aria-label="翌日">›</button>
+    </div>
+    <div id="day-content"></div>
+  </section>
+
+  <!-- 週間ビュー -->
+  <section id="view-week" hidden>
+    <h2 class="view-title" id="week-title">直近7日</h2>
+    <div id="week-content"></div>
+  </section>
+
+  <!-- 月カレンダー -->
+  <section id="view-month" hidden>
+    <div class="date-nav">
+      <button id="prev-month" class="nav-btn" type="button" aria-label="前月">‹</button>
+      <span id="month-label" class="nav-label"></span>
+      <button id="next-month" class="nav-btn" type="button" aria-label="翌月">›</button>
+    </div>
+    <div id="month-content"></div>
+    <p class="hint">日付をタップすると、その日の記録に移動します。</p>
+  </section>
+
+  <!-- 体重ビュー -->
+  <section id="view-weight" hidden>
+    <h2 class="view-title">体重・体脂肪の推移</h2>
+    <div id="weight-content"></div>
+  </section>
+
+  <!-- 設定 -->
+  <section id="view-settings" hidden>
+    <h2 class="view-title">目標設定</h2>
+    <div class="card">
+      <label class="field">
+        <span>1日のカロリー上限 (kcal)</span>
+        <input type="number" id="set-kcal" inputmode="numeric" min="1">
+      </label>
+      <label class="field">
+        <span>タンパク質の下限 (g)</span>
+        <input type="number" id="set-protein" inputmode="numeric" min="0">
+      </label>
+      <div class="btn-row">
+        <button id="set-save" class="btn primary" type="button">保存する</button>
+        <button id="set-reset" class="btn" type="button">初期値に戻す</button>
+      </div>
+      <p class="hint">設定はこの端末のブラウザ (localStorage) に保存されます。初期値は 1,941 kcal / 110 g です。</p>
+      <p id="set-status" class="hint accent-text"></p>
+    </div>
+  </section>
+
+  <p id="status" class="status"></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
