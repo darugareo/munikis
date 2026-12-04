@@ -1,0 +1,219 @@
+/* food-log オリジナルテーマ: インク（濃紺グレー）基調 + ミントアクセント */
+:root {
+  --bg: #10151b;
+  --panel: #1a222c;
+  --panel-2: #222d39;
+  --line: #2c3947;
+  --text: #edf2f4;
+  --muted: #93a3b1;
+  --accent: #2fd3a6;   /* ミント: メインアクセント */
+  --accent-ink: #0b2e25;
+  --violet: #9a8cff;   /* タンパク質・体脂肪 */
+  --amber: #f2b04e;    /* 脂質 */
+  --sky: #5db9f5;      /* 炭水化物 */
+  --over: #ff6a5e;     /* 超過 */
+  --warn: #ffb454;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+header {
+  padding: 12px 14px 10px;
+  background: linear-gradient(180deg, #141b23, var(--bg));
+  position: sticky; top: 0; z-index: 10;
+}
+.brand {
+  font-size: 13px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.tabs {
+  display: flex; gap: 4px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px;
+}
+.tab {
+  flex: 1; background: transparent; color: var(--muted); border: 0;
+  border-radius: 999px; padding: 7px 0; font-size: 14px; cursor: pointer;
+}
+.tab.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+main { max-width: 660px; margin: 0 auto; padding: 10px 14px 48px; }
+.view-title { font-size: 16px; margin: 8px 0 12px; font-weight: 700; }
+
+.date-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 4px 0 14px;
+}
+.nav-btn {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; width: 42px; height: 38px; font-size: 20px; cursor: pointer;
+  flex: none;
+}
+.nav-label { font-size: 16px; font-weight: 700; }
+#date-picker {
+  flex: 1; max-width: 220px; margin: 0 auto;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 10px; font-size: 15px; text-align: center;
+  color-scheme: dark;
+}
+
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
+}
+.card h3 {
+  margin: 0 0 10px; font-size: 12px; letter-spacing: .12em;
+  color: var(--muted); font-weight: 700; text-transform: uppercase;
+}
+.empty { color: var(--muted); text-align: center; padding: 22px 0; }
+.hint { color: var(--muted); font-size: 12.5px; }
+.accent-text { color: var(--accent); }
+.status { color: var(--muted); font-size: 13px; text-align: center; }
+.sub { color: var(--muted); font-size: 13px; }
+.big { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 日サマリ: スコアリング + 数値 */
+.summary-top { display: flex; gap: 16px; align-items: center; }
+.score-ring { flex: none; }
+.score-num { font-size: 25px; font-weight: 800; fill: var(--text); }
+.score-cap { font-size: 9px; fill: var(--muted); letter-spacing: .08em; }
+.summary-nums { flex: 1; min-width: 0; }
+.metric { margin-bottom: 10px; }
+.metric:last-child { margin-bottom: 0; }
+.metric-head { display: flex; justify-content: space-between; align-items: baseline; }
+.metric-name { font-size: 13px; color: var(--muted); }
+.metric-val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.metric-val .unit { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+.bar {
+  height: 9px; background: var(--panel-2); border-radius: 5px;
+  overflow: hidden; margin-top: 5px;
+}
+.bar > div { height: 100%; background: var(--accent); border-radius: 5px; transition: width .3s; }
+.bar > div.violet { background: var(--violet); }
+.bar > div.over { background: var(--over); }
+
+/* PFC スタックバー */
+.pfc-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin: 6px 0 8px; background: var(--panel-2); }
+.pfc-bar > div { height: 100%; }
+.pfc-p { background: var(--violet); }
+.pfc-f { background: var(--amber); }
+.pfc-c { background: var(--sky); }
+.pfc-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
+.dot.p { background: var(--violet); } .dot.f { background: var(--amber); } .dot.c { background: var(--sky); }
+
+/* アドバイス */
+.advice-card { border-color: #33523f; background: linear-gradient(180deg, #1a2a24, var(--panel)); }
+.advice-list { margin: 0; padding: 0; list-style: none; }
+.advice-list li { padding: 5px 0 5px 20px; position: relative; font-size: 14px; }
+.advice-list li::before {
+  content: ""; position: absolute; left: 2px; top: 12px;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.advice-list li.warn::before { background: var(--warn); }
+.advice-list li.bad::before { background: var(--over); }
+
+/* 食事明細 */
+.meal-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 14px 0 2px; padding-bottom: 4px; border-bottom: 1px dashed var(--line);
+}
+.meal-head:first-of-type { margin-top: 2px; }
+.meal-name { font-size: 14.5px; font-weight: 700; }
+.meal-name .meal-ico { color: var(--accent); margin-right: 6px; }
+.meal-sub { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid #232f3c;
+}
+.entry:last-child { border-bottom: 0; }
+.entry .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.entry .meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.entry .kcal { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* 充足率 */
+.suf-row { padding: 7px 0; border-bottom: 1px solid #232f3c; }
+.suf-row:last-child { border-bottom: 0; }
+.suf-head { display: flex; justify-content: space-between; font-size: 14px; }
+.suf-head .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+.suf-row .bar { height: 7px; }
+.suf-row .bar > div { background: var(--sky); }
+.suf-row .bar > div.full { background: var(--accent); }
+.suf-row .bar > div.over { background: var(--over); }
+
+/* 週間 */
+.day-list { margin: 0; padding: 0; list-style: none; }
+.day-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 9px 2px; border-bottom: 1px solid #232f3c; cursor: pointer;
+}
+.day-list li:last-child { border-bottom: 0; }
+.day-list .d-date { font-weight: 700; min-width: 86px; }
+.day-list .d-nums { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.day-list .d-score {
+  flex: none; min-width: 40px; text-align: center; font-weight: 800;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.day-list .d-score.none { color: var(--muted); font-weight: 400; }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.report-box { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; }
+.report-box .rb-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; letter-spacing: .06em; }
+.report-box .rb-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+svg text { font-family: inherit; }
+
+/* 月カレンダー */
+.cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal-head { margin-bottom: 5px; }
+.cal-head span { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
+.cal-head span:first-child { color: #ff9d94; }
+.cal-head span:last-child { color: #9cc8ff; }
+.cal-cell {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  min-height: 62px; padding: 5px 6px; cursor: pointer; text-align: left;
+  color: var(--text); font: inherit; width: 100%;
+}
+.cal-cell.blank { background: transparent; border: 0; cursor: default; }
+.cal-cell .cd { font-size: 12.5px; font-weight: 700; }
+.cal-cell .ck { display: block; font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.cal-cell.ok { border-color: #2c5c4b; background: #16241f; }
+.cal-cell.over { border-color: #6e352f; background: #2a1b19; }
+.cal-cell.over .ck { color: #ff9d94; }
+.cal-cell.ok .ck { color: var(--accent); }
+.cal-cell.today { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cal-cell.selected { outline: 2px solid var(--violet); outline-offset: -2px; }
+.cal-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.cal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+.cal-legend .lg-ok { background: #16241f; border: 1px solid #2c5c4b; }
+.cal-legend .lg-over { background: #2a1b19; border: 1px solid #6e352f; }
+
+/* 体重 */
+.weight-latest { display: flex; gap: 22px; flex-wrap: wrap; }
+.weight-latest .wl-item .wl-label { font-size: 12px; color: var(--muted); }
+.weight-latest .wl-item .wl-val { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wl-delta { font-size: 12.5px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; border-bottom: 1px solid #232f3c; text-align: right; font-size: 14px; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+
+/* 設定 */
+.field { display: block; margin-bottom: 14px; }
+.field span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+.field input {
+  width: 100%; background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 16px;
+}
+.btn-row { display: flex; gap: 10px; margin: 4px 0 10px; }
+.btn {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 16px; font-size: 14px; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
